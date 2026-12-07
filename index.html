@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compte d’épargne</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Compte d’épargne</h1>
+  <p>Date valeur, intérêts, TVA et capitalisation trimestrielle</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Taux d’intérêt annuel de chaque mois (%)</h2>
+    <div id="rates" class="rates"></div>
+    <label class="inline">TVA par défaut <input id="tva" value="0.2" size="5" inputmode="decimal"></label>
+  </section>
+
+  <section class="card">
+    <h2>2. Nouvelle opération</h2>
+    <form id="f" class="row">
+      <label>Date d’opération<input type="date" id="d" required></label>
+      <label>Type<select id="ty"><option value="versement">Versement</option><option value="retrait">Retrait</option></select></label>
+      <label>Montant<input id="m" inputmode="decimal" placeholder="1000" required></label>
+      <label>TVA (optionnel)<input id="ot" inputmode="decimal" placeholder="défaut"></label>
+      <button class="btn">Ajouter</button>
+    </form>
+    <p class="hint">Date valeur : versement = date + 7 jours, retrait = date − 7 jours, puis ajustement si week-end ou jour férié. Les jours fériés fixes tunisiens sont intégrés.</p>
+    <p id="msg" role="alert"></p>
+    <div class="fer"><label>Fête religieuse (date variable)<input type="date" id="fd"></label><button type="button" id="fb" class="ghost">Ajouter</button><span id="fer"></span></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>Solde final</span><b id="s1">0.000</b></div>
+    <div class="stat"><span>Intérêts nets capitalisés</span><b id="s2">0.000</b></div>
+    <div class="stat"><span>TVA déduite</span><b id="s3">0.000</b></div>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>Relevé</h2>
+      <label class="inline"><input type="checkbox" id="det"> Afficher les détails</label>
+      <button id="reset" class="ghost">Tout effacer</button>
+    </div>
+    <div class="scroll">
+      <table id="t">
+        <thead><tr><th>Date opération</th><th>Type</th><th>Montant</th><th>Date valeur</th><th>Taux</th><th class="d">TVA</th><th class="d">Jours</th><th>Intérêt</th><th>Solde</th><th></th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
